@@ -13,12 +13,27 @@
     "/home/ebbe/nixos-config/assets/wallpapers/field_of_fire.jpg";
 
   wayland.windowManager.hyprland.settings = {
-    cursor.no_hardware_cursors = true;
+    config.cursor.no_hardware_cursors = true;
 
     monitor = [
-      "eDP-1,1920x1080@120,0x0,1"
-      "HDMI-A-1,2560x1440@59.95,1920x0,1.25"
-      ",preferred,auto,1"
+      {
+        output = "eDP-1";
+        mode = "1920x1080@120";
+        position = "0x0";
+        scale = "1";
+      }
+      {
+        output = "HDMI-A-1";
+        mode = "2560x1440@59.95";
+        position = "1920x0";
+        scale = "1.25";
+      }
+      {
+        output = "";
+        mode = "preferred";
+        position = "auto";
+        scale = "1";
+      }
     ];
   };
 

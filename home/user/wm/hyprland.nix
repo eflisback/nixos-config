@@ -76,135 +76,143 @@ in
 
   wayland.windowManager.hyprland = {
     enable = true;
-    configType = "hyprlang";
+    configType = "lua";
 
     # We rely on UWSM to manage the session.
     systemd.enable = false;
 
+    # Each key renders as an hl.<key>(...) call; binds live in extraConfig below.
     settings = {
-      env = [
-        "NIXOS_OZONE_WL,1"
+      env._args = [
+        "NIXOS_OZONE_WL"
+        "1"
       ];
 
-      xwayland.force_zero_scaling = true;
+      config = {
+        xwayland.force_zero_scaling = true;
 
-      # Clear GDM's leftover ghost cursor via a DPMS cycle.
-      exec-once = [
-        "hyprctl dispatch dpms off && sleep 1 && hyprctl dispatch dpms on"
-      ];
-
-      general = {
-        gaps_in = 2;
-        gaps_out = 4;
-        border_size = 1;
-        "col.active_border" = "rgba(88888888)";
-        "col.inactive_border" = "rgba(00000088)";
-        resize_on_border = true;
-      };
-
-      input = {
-        kb_layout = "se";
-        follow_mouse = 1;
-        accel_profile = "flat";
-      };
-
-      decoration = {
-        rounding = 10;
-        rounding_power = 2.5;
-        shadow.enabled = false;
-        blur = {
-          enabled = true;
-          brightness = 1.0;
-          contrast = 1.0;
-          noise = 0.01;
-
-          vibrancy = 0.2;
-          vibrancy_darkness = 0.5;
-
-          passes = 4;
-          size = 7;
-
-          popups = true;
-          popups_ignorealpha = 0.2;
+        general = {
+          gaps_in = 2;
+          gaps_out = 4;
+          border_size = 1;
+          col = {
+            active_border = "rgba(88888888)";
+            inactive_border = "rgba(00000088)";
+          };
+          resize_on_border = true;
         };
 
+        input = {
+          kb_layout = "se";
+          follow_mouse = 1;
+          accel_profile = "flat";
+        };
+
+        decoration = {
+          rounding = 10;
+          rounding_power = 2.5;
+          shadow.enabled = false;
+          blur = {
+            enabled = true;
+            brightness = 1.0;
+            contrast = 1.0;
+            noise = 0.01;
+
+            vibrancy = 0.2;
+            vibrancy_darkness = 0.5;
+
+            passes = 4;
+            size = 7;
+
+            popups = true;
+            popups_ignorealpha = 0.2;
+          };
+        };
+
+        animations.enabled = true;
+
+        misc = {
+          disable_hyprland_logo = true;
+          disable_splash_rendering = true;
+          vrr = 1;
+        };
       };
 
-      animations.enabled = true;
-
       animation = [
-        "border, 1, 2, default"
-        "fade, 1, 4, default"
-        "windows, 1, 3, default, popin 80%"
-        "workspaces, 1, 2, default, slide"
-      ];
-
-      # Kitty 0.49+ remembers "maximized" and re-requests it on every new window.
-      windowrule = [
         {
-          name = "suppress-maximize";
-          "match:class" = ".*";
-          suppress_event = "maximize";
+          leaf = "border";
+          enabled = true;
+          speed = 2;
+          bezier = "default";
+        }
+        {
+          leaf = "fade";
+          enabled = true;
+          speed = 4;
+          bezier = "default";
+        }
+        {
+          leaf = "windows";
+          enabled = true;
+          speed = 3;
+          bezier = "default";
+          style = "popin 80%";
+        }
+        {
+          leaf = "workspaces";
+          enabled = true;
+          speed = 2;
+          bezier = "default";
+          style = "slide";
         }
       ];
 
-      "$mod" = "SUPER";
-
-      bind = [
-        "$mod, Q, killactive,"
-        "$mod, F, fullscreen,"
-        "$mod, A, exec, hyprctl dispatch togglefloating && hyprctl dispatch resizeactive exact 900 600"
-
-        "$mod, Return, exec, kitty"
-        "$mod, W, exec, firefox"
-        "$mod, D, exec, noctalia msg panel-toggle launcher"
-        "$mod, P, exec, hyprpicker -a"
-        "$mod, S, exec, hyprshot -m region --clipboard-only"
-        "$mod, L, exec, noctalia msg session lock"
-
-        "$mod, left, movefocus, l"
-        "$mod, right, movefocus, r"
-        "$mod, up, movefocus, u"
-        "$mod, down, movefocus, d"
-
-        "$mod SHIFT, left, movewindow, l"
-        "$mod SHIFT, right, movewindow, r"
-        "$mod SHIFT, up, movewindow, u"
-        "$mod SHIFT, down, movewindow, d"
-      ]
-      ++ (builtins.concatLists (
-        builtins.genList (
-          i:
-          let
-            ws = toString (i + 1);
-          in
-          [
-            "$mod, ${ws}, workspace, ${ws}"
-            "$mod SHIFT, ${ws}, movetoworkspace, ${ws}"
-          ]
-        ) 9
-      ));
-
-      bindel = [
-        ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-        ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-      ];
-
-      bindl = [
-        ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-      ];
-
-      bindm = [
-        "$mod, mouse:272, movewindow"
-      ];
-
-      misc = {
-        disable_hyprland_logo = true;
-        disable_splash_rendering = true;
-        vrr = 1;
+      # Kitty 0.49+ remembers "maximized" and re-requests it on every new window.
+      window_rule = {
+        name = "suppress-maximize";
+        match.class = ".*";
+        suppress_event = "maximize";
       };
-
     };
+
+    extraConfig = ''
+      local mod = "SUPER"
+
+      -- Clear GDM's leftover ghost cursor via a DPMS cycle.
+      hl.on("hyprland.start", function()
+        hl.exec_cmd([[hyprctl dispatch 'hl.dsp.dpms({ action = "off" })' && sleep 1 && hyprctl dispatch 'hl.dsp.dpms({ action = "on" })']])
+      end)
+
+      hl.bind(mod .. " + Q", hl.dsp.window.close())
+      hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
+      hl.bind(mod .. " + A", function()
+        hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+        hl.dispatch(hl.dsp.window.resize({ x = 900, y = 600 }))
+      end)
+
+      hl.bind(mod .. " + Return", hl.dsp.exec_cmd("kitty"))
+      hl.bind(mod .. " + W", hl.dsp.exec_cmd("firefox"))
+      hl.bind(mod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+      hl.bind(mod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
+      hl.bind(mod .. " + S", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
+      hl.bind(mod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
+
+      for _, dir in ipairs({ "left", "right", "up", "down" }) do
+        hl.bind(mod .. " + " .. dir, hl.dsp.focus({ direction = dir }))
+        hl.bind(mod .. " + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
+      end
+
+      for i = 1, 9 do
+        hl.bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }))
+        hl.bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+      end
+
+      hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+      hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+      hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+
+      hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+    '';
   };
 
   programs.noctalia = {
