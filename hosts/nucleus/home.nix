@@ -8,6 +8,10 @@
   addons.media.enable = true;
   addons.social.enable = true;
   addons.autoSuspend.enable = true;
+  addons.mpvpaper = {
+    enable = true;
+    source = "/home/ebbe/nixos-config/assets/wallpapers/bmw-m2-rain.mp4";
+  };
 
   programs.noctalia.settings.wallpaper.default.path =
     "/home/ebbe/nixos-config/assets/wallpapers/hail_mary.jpg";
