@@ -19,76 +19,42 @@
 
   outputs =
     {
-      self,
       nixpkgs,
       home-manager,
-      lanzaboote,
       ...
     }@inputs:
     let
-      lib = nixpkgs.lib;
+      mkHost =
+        name:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/${name}
+            ./system
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "backup";
+                extraSpecialArgs = { inherit inputs; };
+                users.ebbe.imports = [
+                  ./home/common.nix
+                  ./hosts/${name}/home.nix
+                ];
+              };
+            }
+          ];
+        };
     in
     {
-      nixosConfigurations = {
-        nucleus = lib.nixosSystem {
-          modules = [
-            lanzaboote.nixosModules.lanzaboote
-            ./hosts/nucleus
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.users.ebbe = import ./hosts/nucleus/home.nix;
-              home-manager.backupFileExtension = "backup";
-              home-manager.extraSpecialArgs = {
-                inherit inputs;
-              };
-            }
-          ];
-        };
+      nixosConfigurations = nixpkgs.lib.genAttrs [
+        "nucleus"
+        "orbit"
+        "ion"
+        "zenith"
+      ] mkHost;
 
-        orbit = lib.nixosSystem {
-          modules = [
-            lanzaboote.nixosModules.lanzaboote
-            ./hosts/orbit
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.users.ebbe = import ./hosts/orbit/home.nix;
-              home-manager.backupFileExtension = "backup";
-              home-manager.extraSpecialArgs = {
-                inherit inputs;
-              };
-            }
-          ];
-        };
-
-        ion = lib.nixosSystem {
-          modules = [
-            lanzaboote.nixosModules.lanzaboote
-            ./hosts/ion
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.users.ebbe = import ./hosts/ion/home.nix;
-              home-manager.backupFileExtension = "backup";
-              home-manager.extraSpecialArgs = {
-                inherit inputs;
-              };
-            }
-          ];
-        };
-
-        zenith = lib.nixosSystem {
-          modules = [
-            lanzaboote.nixosModules.lanzaboote
-            ./hosts/zenith
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.users.ebbe = import ./hosts/zenith/home.nix;
-              home-manager.backupFileExtension = "backup";
-              home-manager.extraSpecialArgs = {
-                inherit inputs;
-              };
-            }
-          ];
-        };
-      };
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
     };
 }

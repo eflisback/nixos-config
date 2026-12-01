@@ -1,10 +1,6 @@
 { pkgs, lib, ... }:
 
 {
-  imports = [
-    ../../home/common.nix
-  ];
-
   addons.productivity.enable = true;
   addons.games.enable = true;
   addons.media.enable = true;

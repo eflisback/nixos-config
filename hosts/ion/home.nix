@@ -1,10 +1,6 @@
 { lib, ... }:
 
 {
-  imports = [
-    ../../home/common.nix
-  ];
-
   addons.productivity.enable = true;
   addons.social.enable = true;
 

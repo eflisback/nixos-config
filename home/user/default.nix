@@ -9,11 +9,4 @@
     ./wm
     ./xdg.nix
   ];
-
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-      allowUnfreePredicate = (_: true);
-    };
-  };
 }

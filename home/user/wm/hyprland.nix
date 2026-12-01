@@ -237,8 +237,7 @@ in
           }
         ];
       };
-      plugin_settings."noctalia/mpvpaper".video_directory =
-        "/home/ebbe/nixos-config/assets/wallpapers";
+      plugin_settings."noctalia/mpvpaper".video_directory = "/home/ebbe/nixos-config/assets/wallpapers";
       shell = {
         font_family = "JetBrainsMono Nerd Font";
         telemetry_enabled = false;
