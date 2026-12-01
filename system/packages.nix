@@ -4,7 +4,6 @@
   environment.systemPackages = with pkgs; [
     bat
     btop
-    eza
     fzf
     git
     gnumake
@@ -19,7 +18,6 @@
     pkg-config
     wget
     zip
-    zoxide
     sbctl
     tree
     cowsay

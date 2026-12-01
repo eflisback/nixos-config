@@ -1,12 +1,17 @@
+{ config, ... }:
+
+let
+  home = config.home.homeDirectory;
+in
 {
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
 
-    documents = "$HOME/documents";
-    download = "$HOME/downloads";
-    pictures = "$HOME/pictures";
-    videos = "$HOME/videos";
+    documents = "${home}/documents";
+    download = "${home}/downloads";
+    pictures = "${home}/pictures";
+    videos = "${home}/videos";
 
     music = null;
     desktop = null;
@@ -16,10 +21,13 @@
     setSessionVariables = true;
   };
 
-  home.file.".config/gtk-3.0/bookmarks".text = ''
-    file:///home/ebbe/documents
-    file:///home/ebbe/downloads
-    file:///home/ebbe/pictures
-    file:///home/ebbe/videos
-  '';
+  gtk.gtk3.bookmarks = map (dir: "file://${dir}") (
+    with config.xdg.userDirs;
+    [
+      documents
+      download
+      pictures
+      videos
+    ]
+  );
 }

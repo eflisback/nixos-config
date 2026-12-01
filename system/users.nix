@@ -12,15 +12,19 @@
     ];
   };
 
-  system.activationScripts.userAvatar = ''
-    mkdir -p /var/lib/AccountsService/{icons,users}
-    cp ${../assets/avatar.jpg} /var/lib/AccountsService/icons/ebbe
-    echo -e "[User]\nIcon=/var/lib/AccountsService/icons/ebbe\n" > /var/lib/AccountsService/users/ebbe
-
-    chown root:root /var/lib/AccountsService/users/ebbe
-    chmod 0600 /var/lib/AccountsService/users/ebbe
-
-    chown root:root /var/lib/AccountsService/icons/ebbe
-    chmod 0444 /var/lib/AccountsService/icons/ebbe
-  '';
+  # GDM reads the login avatar from AccountsService.
+  systemd.tmpfiles.rules =
+    let
+      icon = "/var/lib/AccountsService/icons/ebbe";
+      userFile = pkgs.writeText "accountsservice-ebbe" ''
+        [User]
+        Icon=${icon}
+      '';
+    in
+    [
+      "C+ ${icon} - - - - ${../assets/avatar.jpg}"
+      "z ${icon} 0444 root root -"
+      "C+ /var/lib/AccountsService/users/ebbe - - - - ${userFile}"
+      "z /var/lib/AccountsService/users/ebbe 0600 root root -"
+    ];
 }

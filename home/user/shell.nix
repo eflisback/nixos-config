@@ -1,5 +1,3 @@
-{ config, pkgs, ... }:
-
 {
   programs.zsh = {
     enable = true;
@@ -21,8 +19,6 @@
     };
 
     initContent = ''
-      eval "$(zoxide init zsh)"
-
       rebuild() {
         sudo nixos-rebuild "$1" --flake "$2"
       }
@@ -38,8 +34,11 @@
     };
   };
 
-  home.packages = with pkgs; [
-    zoxide
-    eza
-  ];
+  programs.zoxide.enable = true;
+
+  programs.eza = {
+    enable = true;
+    # HM's eza aliases would clash with the ones above.
+    enableZshIntegration = false;
+  };
 }

@@ -12,8 +12,7 @@ in
 {
   imports = [ inputs.noctalia.homeModules.default ];
 
-  xdg.configFile."systemd/user/graphical-session.target.wants/hyprpolkitagent.service".source =
-    "${pkgs.hyprpolkitagent}/share/systemd/user/hyprpolkitagent.service";
+  services.hyprpolkitagent.enable = true;
 
   home.pointerCursor = {
     enable = true;
