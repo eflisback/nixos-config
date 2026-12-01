@@ -22,6 +22,4 @@
   };
 
   xdg.configFile."mimeapps.list".force = true;
-
-  programs.home-manager.enable = true;
 }

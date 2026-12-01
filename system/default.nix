@@ -9,7 +9,6 @@
     ./packages.nix
     ./programs.nix
     ./greeter.nix
-    ./security.nix
     ./services.nix
     ./sound.nix
     ./time.nix

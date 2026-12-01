@@ -18,7 +18,6 @@
     pkg-config
     wget
     zip
-    sbctl
     tree
     cowsay
     sl

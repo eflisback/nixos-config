@@ -25,11 +25,6 @@ in
   gtk = {
     enable = true;
 
-    cursorTheme = {
-      name = "catppuccin-macchiato-blue-cursors";
-      package = pkgs.catppuccin-cursors.macchiatoBlue;
-    };
-
     theme = {
       name = gtkThemeName;
       package = gtkTheme;
@@ -82,11 +77,6 @@ in
 
     # Each key renders as an hl.<key>(...) call; binds live in extraConfig below.
     settings = {
-      env._args = [
-        "NIXOS_OZONE_WL"
-        "1"
-      ];
-
       config = {
         xwayland.force_zero_scaling = true;
 
