@@ -7,7 +7,7 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      update = "cd ~/nixos-config && sudo nix flake update";
+      update = "nix flake update --flake ~/nixos-config";
       config = "codium ~/nixos-config 2>/dev/null";
       sdn = "shutdown -h now";
       rbt = "reboot";

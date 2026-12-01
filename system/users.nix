@@ -8,10 +8,6 @@
     extraGroups = [
       "wheel"
       "audio"
-      "docker"
-      "qemu"
-      "kvm"
-      "libvirtd"
       "networkmanager"
     ];
   };

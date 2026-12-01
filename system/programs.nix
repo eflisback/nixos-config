@@ -18,12 +18,7 @@
   };
 
   programs = {
-    gnupg = {
-      agent = {
-        enable = true;
-        enableSSHSupport = true;
-      };
-    };
+    gnupg.agent.enable = true;
 
     zsh.enable = true;
     mtr.enable = true;

@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -36,8 +35,6 @@
       nixfmt
       verifpal
     ];
-
-    nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
 
     programs.vscodium = {
       enable = true;
