@@ -7,6 +7,7 @@
     ./programs.nix
     ./shell.nix
     ./wm
+    ./wallpaper.nix
     ./xdg.nix
   ];
 }

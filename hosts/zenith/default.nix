@@ -1,4 +1,4 @@
-{ lib, config, ... }:
+{ config, ... }:
 
 {
   imports = [
@@ -11,10 +11,10 @@
 
   # GTX 1070 (Pascal) predates GSP firmware, which the open kernel
   # modules require (Turing/RTX 20xx and later only).
-  hardware.nvidia.open = lib.mkForce false;
+  hardware.nvidia.open = false;
 
   # Pascal was dropped from the "stable" branch; needs the 580.xx legacy driver.
-  hardware.nvidia.package = lib.mkForce config.boot.kernelPackages.nvidiaPackages.legacy_580;
+  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
 
   networking.hostName = "zenith";
 

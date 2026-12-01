@@ -5,12 +5,9 @@
   addons.social.enable = true;
   addons.autoSuspend.enable = true;
 
-  programs.noctalia.settings.wallpaper.default.path =
-    "/home/ebbe/nixos-config/assets/wallpapers/field_of_fire.jpg";
+  desktop.wallpaper = "field_of_fire.jpg";
 
   wayland.windowManager.hyprland.settings = {
-    config.cursor.no_hardware_cursors = true;
-
     monitor = [
       {
         output = "eDP-1";
@@ -23,12 +20,6 @@
         mode = "2560x1440@59.95";
         position = "1920x0";
         scale = "1.25";
-      }
-      {
-        output = "";
-        mode = "preferred";
-        position = "auto";
-        scale = "1";
       }
     ];
   };

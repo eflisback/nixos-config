@@ -1,19 +1,9 @@
-{ lib, ... }:
-
 {
   addons.productivity.enable = true;
   addons.social.enable = true;
+  addons.laptop.enable = true;
 
-  programs.noctalia.settings.wallpaper.default.path =
-    "/home/ebbe/nixos-config/assets/wallpapers/abstract.jpg";
-
-  programs.noctalia.settings.bar.main.end = lib.mkForce [
-    "tray"
-    "battery"
-    "volume"
-    "clock"
-    "control-center"
-  ];
+  desktop.wallpaper = "abstract.jpg";
 
   wayland.windowManager.hyprland.settings = {
     monitor = [
@@ -28,12 +18,6 @@
         mode = "1920x1200@60";
         position = "1920x0";
         scale = "1.5";
-      }
-      {
-        output = "";
-        mode = "preferred";
-        position = "auto";
-        scale = "1";
       }
     ];
     workspace_rule = [

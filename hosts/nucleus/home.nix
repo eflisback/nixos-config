@@ -5,8 +5,9 @@
   addons.social.enable = true;
   addons.autoSuspend.enable = true;
 
+  desktop.wallpaper = "hail_mary.jpg";
+
   programs.noctalia.settings = {
-    wallpaper.default.path = "/home/ebbe/nixos-config/assets/wallpapers/hail_mary.jpg";
     # Transitions animate a desktop snapshot, which freezes the video wallpaper.
     lockscreen.transition = [ ];
     # Max 6 tiles; video picker replaces power_profile.
@@ -32,12 +33,6 @@
         output = "DP-3";
         mode = "2560x1440@200";
         position = "2560x0";
-        scale = "1";
-      }
-      {
-        output = "";
-        mode = "preferred";
-        position = "auto";
         scale = "1";
       }
     ];

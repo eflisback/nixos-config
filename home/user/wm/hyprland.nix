@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   inputs,
   config,
   ...
@@ -127,6 +128,16 @@ in
         };
       };
 
+      # Fallback for any output a host doesn't list.
+      monitor = lib.mkAfter [
+        {
+          output = "";
+          mode = "preferred";
+          position = "auto";
+          scale = "1";
+        }
+      ];
+
       animation = [
         {
           leaf = "border";
@@ -226,11 +237,10 @@ in
           }
         ];
       };
-      plugin_settings."noctalia/mpvpaper".video_directory = "/home/ebbe/nixos-config/assets/wallpapers";
       shell = {
         font_family = "JetBrainsMono Nerd Font";
         telemetry_enabled = false;
-        avatar_path = "/var/lib/AccountsService/icons/ebbe";
+        avatar_path = "${../../../assets/avatar.jpg}";
       };
       theme = {
         mode = "dark";
@@ -250,18 +260,12 @@ in
           "active_window"
         ];
         center = [ "workspaces" ];
-        end = [
+        end = lib.mkDefault [
           "tray"
           "volume"
           "clock"
           "control-center"
         ];
-      };
-      wallpaper = {
-        enabled = true;
-        directory = "/home/ebbe/nixos-config/assets/wallpapers";
-        transition = [ "fade" ];
-        transition_duration = 1000;
       };
       location = {
         auto_locate = false;

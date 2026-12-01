@@ -7,11 +7,14 @@
     hardware.nvidia = {
       modesetting.enable = true;
       powerManagement.enable = true;
-      open = true;
+      open = lib.mkDefault true;
       nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.stable;
+      package = lib.mkDefault config.boot.kernelPackages.nvidiaPackages.stable;
     };
 
     services.xserver.videoDrivers = [ "nvidia" ];
+
+    home-manager.users.ebbe.wayland.windowManager.hyprland.settings.config.cursor.no_hardware_cursors =
+      true;
   };
 }
