@@ -8,13 +8,21 @@
   addons.media.enable = true;
   addons.social.enable = true;
   addons.autoSuspend.enable = true;
-  addons.mpvpaper = {
-    enable = true;
-    source = "/home/ebbe/nixos-config/assets/wallpapers/bmw-m2-rain.mp4";
-  };
 
-  programs.noctalia.settings.wallpaper.default.path =
-    "/home/ebbe/nixos-config/assets/wallpapers/hail_mary.jpg";
+  programs.noctalia.settings = {
+    wallpaper.default.path = "/home/ebbe/nixos-config/assets/wallpapers/hail_mary.jpg";
+    # Transitions animate a desktop snapshot, which freezes the video wallpaper.
+    lockscreen.transition = [ ];
+    # Max 6 tiles; video picker replaces power_profile.
+    control_center.shortcuts = map (type: { inherit type; }) [
+      "wifi"
+      "bluetooth"
+      "caffeine"
+      "nightlight"
+      "notification"
+      "noctalia/mpvpaper:shortcut"
+    ];
+  };
 
   wayland.windowManager.hyprland.settings = {
     monitor = [

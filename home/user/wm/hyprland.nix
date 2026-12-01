@@ -218,7 +218,27 @@ in
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
+    # Runtime deps of the mpvpaper plugin (ffmpeg extracts the static/lock frame).
+    extraPackages = with pkgs; [
+      mpvpaper
+      mpv
+      ffmpeg
+      socat
+    ];
     settings = {
+      plugins = {
+        enabled = [ "noctalia/mpvpaper" ];
+        source = [
+          {
+            name = "official";
+            kind = "path";
+            location = "${inputs.noctalia-plugins}";
+            enabled = true;
+          }
+        ];
+      };
+      plugin_settings."noctalia/mpvpaper".video_directory =
+        "/home/ebbe/nixos-config/assets/wallpapers";
       shell = {
         font_family = "JetBrainsMono Nerd Font";
         telemetry_enabled = false;
