@@ -12,7 +12,7 @@
     home.packages = with pkgs; [
       scala
       scala-cli
-      sbt
+      (sbt.override { jre = jdk25; })
       jdk25
       python3
       uv
