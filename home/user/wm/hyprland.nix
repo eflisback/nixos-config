@@ -217,6 +217,7 @@ in
 
   programs.noctalia = {
     enable = true;
+    package = pkgs.noctalia;
     systemd.enable = true;
     # Runtime deps of the mpvpaper plugin (ffmpeg extracts the static/lock frame).
     extraPackages = with pkgs; [
