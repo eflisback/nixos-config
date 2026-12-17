@@ -10,6 +10,7 @@
   addons.vpn.enable = true;
 
   networking.hostName = "ion";
+  networking.firewall.allowedTCPPorts = [ 4173 ];
 
   system.stateVersion = "25.05";
 }
